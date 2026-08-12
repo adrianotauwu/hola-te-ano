@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<title>Para Steven ❤️</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+```
+
+</head>
+
+<body>
+
+```
+<div class="hearts"></div>
+
+<!-- ========================= -->
+<!-- 1. BIENVENIDA -->
+<!-- ========================= -->
+
+<section id="bienvenida" class="pantalla activa">
+
+    <div class="contenido bienvenida">
+
+        <div class="corazon-grande">♡</div>
+
+        <p class="pequeno">GUACALA</p>
+
+        <h1>Hola, Steven</h1>
+
+        <p class="subtitulo">
+            Mire lo que hice<br>
+            wujuuu ❤️
+        </p>
+
+        <button class="boton" onclick="mostrarPantalla('entrada')">
+            Entrar ❤️
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ========================= -->
+<!-- 2. CONTRASEÑA -->
+<!-- ========================= -->
+
+<section id="entrada" class="pantalla">
+
+    <div class="contenido">
+
+        <div class="icono">🔐</div>
+
+        <p class="pequeno">ACCESO RESTRINGIDO</p>
+
+        <h2>hola otra vez</h2>
+
+        <p>
+            Si no te sabes la contraseña,<br>
+            tendremos problemas 👀
+        </p>
+
+        <input
+            type="text"
+            id="password"
+            placeholder="Escribe la contraseña..."
+            autocomplete="off"
+        >
+
+        <button class="boton" onclick="verificarPassword()">
+            Entrar
+        </button>
+
+        <p id="error-password" class="error"></p>
+
+    </div>
+
+</section>
+
+
+<!-- ========================= -->
+<!-- 3. PREGUNTAS -->
+<!-- ========================= -->
+
+<section id="recuerdas" class="pantalla">
+
+    <div class="contenido">
+
+        <p class="pequeno">PARTE 01</p>
+
+        <h2>🧩 ¿Recuerdas?</h2>
+
+        <p>
+            Tengo algunas preguntas para ti...
+        </p>
+
+        <p class="frase-juego">
+            No hagas trampa. 🤨❤️
+        </p>
+
+        <div id="pregunta-container">
+
+            <h3 id="pregunta"></h3>
+
+            <div id="respuestas"></div>
+
+            <p id="resultado-pregunta"></p>
+
+        </div>
+
+        <p id="contador"></p>
+
+    </div>
+
+</section>
+
+
+<!-- ========================= -->
+<!-- 4. HISTORIA -->
+<!-- ========================= -->
+
+<section id="historia" class="pantalla">
+
+    <div class="contenido historia">
+
+        <p class="pequeno">PARTE 02</p>
+
+        <h2>Nuestra historia</h2>
+
+        <p class="texto-intro">
+            Todo comenzó el
+            <strong>10 de noviembre de 2025.</strong>
+        </p>
+
+
+        <div class="recuerdo">
+
+            <div class="foto-placeholder">
+                <img src="fotos/lol.jpg" alt="Nuestro comienzo">
+            </div>
+
+            <h3>El comienzo</h3>
+
+            <p>
+                Nos conocimos gracias a Maxwell,
+                sin saber toda la cagadota y los dolores
+                de cabeza que venían.
+            </p>
+
+        </div>
+
+
+        <div class="recuerdo">
+
+            <div class="foto-placeholder">
+                <img src="fotos/wuju.jpg" alt="La escapada">
+            </div>
+
+            <h3>La escapada</h3>
+
+            <p>
+                El día que nos escapamos del colegio.
+                Bueno... estoy bastante segura de que
+                te escapaste porque yo me escapé.
+                Como siempre de fan.
+            </p>
+
+        </div>
+
+
+        <div class="recuerdo">
+
+            <div class="foto-placeholder">
+                <img src="fotos/ija.jpg" alt="La caída">
+            </div>
+
+            <h3>La caída</h3>
+
+            <p>
+                Sobrevivimos a una caída en moto
+                y aquí seguimos... desgraciadamente
+            </p>
+
+        </div>
+
+
+        <button class="boton" onclick="mostrarPantalla('internos')">
+            Continuar →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ========================= -->
+<!-- 5. RECUERDO -->
+<!-- ========================= -->
+
+<section id="internos" class="pantalla">
+
+    <div class="contenido">
+
+        <p class="pequeno">PARTE 03</p>
+
+        <h2>Solo nosotros entendemos</h2>
+
+        <p>
+            Hay recuerdos que simplemente
+            no necesitan explicación.
+        </p>
+
+
+        <div class="tarjeta-secreta" onclick="mostrarBaño()">
+
+            <span>🚨</span>
+
+            <h3>Recuerdo desbloqueado</h3>
+
+            <p>
+                Hay algo que nunca debería
+                aparecer en una página romántica...
+            </p>
+
+            <button class="boton-pequeno" type="button">
+                Ver recuerdo
+            </button>
+
+        </div>
+
+
+        <div id="recuerdo-bano" class="oculto">
+
+            <div class="mensaje-gracioso">
+
+                <h3>💀 EL INCIDENTE</h3>
+
+                <p>
+                    Steven...
+                </p>
+
+                <p>
+                    <strong>
+                        CAGASTE EN MI CASA.
+                    </strong>
+                </p>
+
+                <p>
+                    No tengo más comentarios...
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <button class="boton" onclick="mostrarPantalla('cartas')">
+            Continuar →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ========================= -->
+<!-- 6. CARTAS -->
+<!-- ========================= -->
+
+<section id="cartas" class="pantalla">
+
+    <div class="contenido">
+
+        <p class="pequeno">PARTE 04</p>
+
+        <h2> Abre cuando...</h2>
+
+        <p>
+            Elige una.
+        </p>
+
+
+        <div class="cartas">
+
+            <button type="button" onclick="abrirCarta('extrañas')">
+                <br>
+                <span>no se cuando quiera</span>
+            </button>
+
+            <button type="button" onclick="abrirCarta('triste')">
+                <br>
+                <span>tambien cuando quieras</span>
+            </button>
+
+            <button type="button" onclick="abrirCarta('sonrisa')">
+                <br>
+                <span>y efectivamente,cuando quieras</span>
+            </button>
+
+        </div>
+
+
+        <div id="carta-contenido" class="carta-oculta">
+
+            <p id="texto-carta"></p>
+
+            <button
+                class="boton-pequeno"
+                type="button"
+                onclick="cerrarCarta()">
+                Cerrar
+            </button>
+
+        </div>
+
+
+        <button class="boton" onclick="mostrarPantalla('final')">
+            Hay algo más... →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ========================= -->
+<!-- 7. FINAL -->
+<!-- ========================= -->
+
+<section id="final" class="pantalla">
+
+    <div class="contenido carta-final">
+
+        <div class="corazon-final">
+            ❤️
+        </div>
+
+        <p class="pequeno">
+            PARA TI, STEVEN
+        </p>
+
+        <h2>Una última cosa...</h2>
+
+
+        <div class="carta">
+
+            <p>
+                Steven,
+            </p>
+
+            <p>
+                Eres tú y siempre serás tú,
+                por muchas razones.
+            </p>
+
+            <p>
+                Te amo con todo lo que soy
+                y lo haré por el resto de mi vida.
+            </p>
+
+            <div class="firma">
+                Con amor,
+                <br>
+                <strong>adriana ❤️</strong>
+            </div>
+
+        </div>
+
+
+        <p class="final-pequeno">
+            10 · 11 · 2025
+        </p>
+
+    </div>
+
+</section>
+
+
+<script src="script.js"></script>
+```
+
+</body>
+</html>

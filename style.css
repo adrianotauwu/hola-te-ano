@@ -1,0 +1,818 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Poppins", sans-serif;
+    background: #fff8f8;
+    color: #4b3038;
+    overflow-x: hidden;
+}
+
+/* =========================
+   PANTALLAS
+========================= */
+
+.pantalla {
+    position: fixed;
+    inset: 0;
+    min-height: 100vh;
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px 20px;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.03);
+
+    transition:
+        opacity 0.6s ease,
+        transform 0.6s ease,
+        visibility 0.6s;
+}
+
+.pantalla.activa {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+    overflow-y: auto;
+}
+
+/* =========================
+   FONDOS
+========================= */
+
+#bienvenida {
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(255, 190, 202, 0.35),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 80% 70%,
+            rgba(238, 177, 191, 0.3),
+            transparent 30%
+        ),
+        #fff8f8;
+}
+
+#entrada {
+    background:
+        radial-gradient(
+            circle at 70% 20%,
+            rgba(255, 202, 214, 0.35),
+            transparent 30%
+        ),
+        #fff8f8;
+}
+
+#recuerdas {
+    background:
+        radial-gradient(
+            circle at 20% 80%,
+            rgba(255, 215, 220, 0.4),
+            transparent 35%
+        ),
+        #fff8f8;
+}
+
+#historia {
+    background:
+        linear-gradient(
+            135deg,
+            #fff8f8,
+            #fff1f3
+        );
+}
+
+#internos {
+    background:
+        radial-gradient(
+            circle at 80% 20%,
+            rgba(255, 213, 221, 0.4),
+            transparent 30%
+        ),
+        #fff8f8;
+}
+
+#cartas {
+    background:
+        linear-gradient(
+            135deg,
+            #fff8f8,
+            #fdf0f3
+        );
+}
+
+#final {
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(255, 190, 205, 0.3),
+            transparent 50%
+        ),
+        #fff8f8;
+}
+
+/* =========================
+   CONTENIDO
+========================= */
+
+.contenido {
+    width: min(700px, 100%);
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    padding: 30px 10px;
+}
+
+.bienvenida {
+    animation: aparecer 1.2s ease;
+}
+
+/* =========================
+   TIPOGRAFÍA
+========================= */
+
+h1,
+h2,
+h3 {
+    font-family: "Cormorant Garamond", serif;
+}
+
+h1 {
+    font-size: clamp(4rem, 12vw, 7rem);
+    font-weight: 600;
+    color: #713c4a;
+    line-height: 0.9;
+    margin: 15px 0 25px;
+}
+
+h2 {
+    font-size: clamp(2.8rem, 8vw, 4.5rem);
+    font-weight: 600;
+    color: #713c4a;
+    margin-bottom: 20px;
+}
+
+h3 {
+    font-size: 2rem;
+    color: #713c4a;
+    margin-bottom: 10px;
+}
+
+p {
+    line-height: 1.8;
+}
+
+.subtitulo {
+    font-size: 1.1rem;
+    color: #765963;
+    margin-bottom: 35px;
+}
+
+.pequeno {
+    font-size: 0.72rem;
+    letter-spacing: 4px;
+    color: #b76c7d;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.texto-intro {
+    font-size: 1rem;
+    margin-bottom: 30px;
+}
+
+/* =========================
+   CORAZÓN GRANDE
+========================= */
+
+.corazon-grande {
+    font-size: 7rem;
+    line-height: 1;
+    color: #c76f82;
+
+    animation:
+        latido 2s infinite ease-in-out,
+        aparecer 1s ease;
+
+    text-shadow:
+        0 10px 30px rgba(199, 111, 130, 0.2);
+}
+
+/* =========================
+   BOTONES
+========================= */
+
+.boton {
+    border: none;
+    padding: 15px 34px;
+    border-radius: 50px;
+
+    background: #713c4a;
+    color: white;
+
+    font-family: "Poppins", sans-serif;
+    font-size: 0.95rem;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 25px rgba(113, 60, 74, 0.2);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+
+    margin-top: 25px;
+}
+
+.boton:hover {
+    transform: translateY(-4px);
+    background: #8b4c5d;
+
+    box-shadow:
+        0 15px 30px rgba(113, 60, 74, 0.3);
+}
+
+.boton:active {
+    transform: scale(0.96);
+}
+
+/* =========================
+   INPUT
+========================= */
+
+input {
+    display: block;
+
+    width: min(350px, 100%);
+
+    margin: 25px auto 10px;
+
+    padding: 15px 20px;
+
+    border-radius: 50px;
+
+    border: 1px solid #e5bbc4;
+
+    background: rgba(255, 255, 255, 0.8);
+
+    outline: none;
+
+    text-align: center;
+
+    font-family: "Poppins", sans-serif;
+    font-size: 0.95rem;
+
+    color: #713c4a;
+
+    transition:
+        border 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+input:focus {
+    border-color: #b76c7d;
+
+    box-shadow:
+        0 0 0 4px rgba(183, 108, 125, 0.1);
+}
+
+.error {
+    color: #b54d65;
+    font-size: 0.85rem;
+    min-height: 25px;
+    margin-top: 8px;
+}
+
+/* =========================
+   ICONO
+========================= */
+
+.icono {
+    font-size: 4rem;
+    margin-bottom: 15px;
+
+    animation:
+        flotando 3s ease-in-out infinite;
+}
+
+/* =========================
+   PREGUNTAS
+========================= */
+
+#pregunta-container {
+    margin-top: 35px;
+}
+
+#pregunta {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 2rem;
+    color: #713c4a;
+    margin-bottom: 25px;
+}
+
+#respuestas {
+    display: grid;
+    gap: 12px;
+
+    width: min(500px, 100%);
+    margin: auto;
+}
+
+.respuesta {
+    border: 1px solid #edc5cd;
+
+    background: rgba(255, 255, 255, 0.8);
+
+    border-radius: 18px;
+
+    padding: 15px 20px;
+
+    cursor: pointer;
+
+    font-family: "Poppins", sans-serif;
+
+    color: #633e48;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        border 0.2s ease;
+}
+
+.respuesta:hover {
+    transform: translateY(-3px);
+    background: #fff;
+    border-color: #c98091;
+}
+
+.respuesta:disabled {
+    cursor: default;
+    opacity: 0.7;
+}
+
+#resultado-pregunta {
+    margin-top: 20px;
+    min-height: 30px;
+    font-weight: 500;
+}
+
+#contador {
+    margin-top: 25px;
+    color: #b76c7d;
+    font-size: 0.85rem;
+}
+
+/* =========================
+   RECUERDOS
+========================= */
+
+.recuerdo {
+    background: rgba(255, 255, 255, 0.75);
+
+    border: 1px solid #f0d1d7;
+
+    border-radius: 25px;
+
+    padding: 20px;
+
+    margin: 20px auto;
+
+    max-width: 520px;
+
+    box-shadow:
+        0 10px 30px rgba(113, 60, 74, 0.06);
+}
+
+/* FOTOS */
+
+.foto-recuerdo {
+    display: block;
+
+    width: 100%;
+    max-width: 300px;
+    height: 200px;
+
+    margin: 0 auto 20px;
+
+    object-fit: cover;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 8px 20px rgba(113, 60, 74, 0.12);
+}
+
+.recuerdo p {
+    color: #765963;
+}
+
+/* =========================
+   TARJETA SECRETA
+========================= */
+
+.tarjeta-secreta {
+    max-width: 450px;
+    margin: 30px auto;
+
+    padding: 30px;
+
+    background: rgba(255, 255, 255, 0.8);
+
+    border: 1px solid #edc5cd;
+
+    border-radius: 25px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 15px 35px rgba(113, 60, 74, 0.08);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.tarjeta-secreta:hover {
+    transform: translateY(-5px) rotate(-1deg);
+
+    box-shadow:
+        0 20px 40px rgba(113, 60, 74, 0.12);
+}
+
+.tarjeta-secreta span {
+    font-size: 3rem;
+}
+
+.boton-pequeno {
+    border: none;
+
+    padding: 10px 20px;
+
+    border-radius: 30px;
+
+    background: #f4d9df;
+
+    color: #713c4a;
+
+    font-family: "Poppins", sans-serif;
+
+    cursor: pointer;
+
+    margin-top: 15px;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+.boton-pequeno:hover {
+    transform: translateY(-2px);
+    background: #edc5cd;
+}
+
+/* =========================
+   RECUERDO DEL BAÑO
+========================= */
+
+.oculto {
+    display: none;
+}
+
+.oculto.mostrar {
+    display: block;
+
+    animation:
+        aparecer 0.5s ease;
+}
+
+.mensaje-gracioso {
+    max-width: 450px;
+
+    margin: 20px auto;
+
+    padding: 30px;
+
+    background: #fff;
+
+    border: 2px dashed #d58b9a;
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 10px 30px rgba(113, 60, 74, 0.08);
+}
+
+.mensaje-gracioso h3 {
+    color: #a24d60;
+}
+
+/* =========================
+   CARTAS
+========================= */
+
+.cartas {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 15px;
+
+    max-width: 600px;
+
+    margin: 30px auto;
+}
+
+.cartas button {
+    border: 1px solid #edc5cd;
+
+    background: rgba(255, 255, 255, 0.85);
+
+    border-radius: 20px;
+
+    padding: 25px 10px;
+
+    font-size: 1rem;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.cartas button:hover {
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 12px 25px rgba(113, 60, 74, 0.1);
+}
+
+.cartas button span {
+    display: block;
+
+    margin-top: 10px;
+
+    font-size: 0.8rem;
+
+    color: #713c4a;
+}
+
+.carta-oculta {
+    display: none;
+
+    max-width: 500px;
+
+    margin: 25px auto;
+
+    padding: 30px;
+
+    background: white;
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 15px 35px rgba(113, 60, 74, 0.08);
+}
+
+.carta-oculta.mostrar {
+    display: block;
+
+    animation:
+        aparecer 0.5s ease;
+}
+
+/* =========================
+   CARTA FINAL
+========================= */
+
+.corazon-final {
+    font-size: 4rem;
+
+    animation:
+        latido 2s infinite ease-in-out;
+}
+
+.carta-final h2 {
+    margin-top: 10px;
+}
+
+.carta {
+    max-width: 550px;
+
+    margin: 30px auto;
+
+    padding: 40px 35px;
+
+    text-align: left;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff,
+            #fff8fa
+        );
+
+    border-radius: 8px;
+
+    box-shadow:
+        0 20px 50px rgba(113, 60, 74, 0.12);
+
+    border: 1px solid #f0d1d7;
+
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: 1.35rem;
+
+    line-height: 1.8;
+
+    position: relative;
+}
+
+.carta::before {
+    content: "♡";
+
+    position: absolute;
+
+    top: 15px;
+    right: 20px;
+
+    font-size: 2rem;
+
+    color: #d58b9a;
+}
+
+.carta p {
+    margin-bottom: 20px;
+}
+
+.firma {
+    margin-top: 30px;
+
+    text-align: right;
+
+    color: #713c4a;
+}
+
+.final-pequeno {
+    margin-top: 25px;
+
+    letter-spacing: 4px;
+
+    color: #b76c7d;
+
+    font-size: 0.8rem;
+}
+
+/* =========================
+   CORAZONES
+========================= */
+
+.hearts {
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+
+    bottom: -30px;
+
+    color: rgba(183, 108, 125, 0.35);
+
+    animation:
+        subir linear forwards;
+
+    user-select: none;
+}
+
+/* =========================
+   ANIMACIONES
+========================= */
+
+@keyframes aparecer {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes latido {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+
+}
+
+@keyframes flotando {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+
+}
+
+@keyframes subir {
+
+    from {
+        transform:
+            translateY(0)
+            rotate(0deg);
+
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    to {
+        transform:
+            translateY(-110vh)
+            rotate(360deg);
+
+        opacity: 0;
+    }
+
+}
+
+/* =========================
+   CELULARES
+========================= */
+
+@media (max-width: 600px) {
+
+    .pantalla {
+        padding: 25px 15px;
+    }
+
+    h1 {
+        font-size: 4rem;
+    }
+
+    h2 {
+        font-size: 3rem;
+    }
+
+    .corazon-grande {
+        font-size: 5rem;
+    }
+
+    .cartas {
+        grid-template-columns: 1fr;
+        max-width: 300px;
+    }
+
+    .carta {
+        padding: 30px 25px;
+        font-size: 1.2rem;
+    }
+
+    .foto-recuerdo {
+        max-width: 250px;
+        height: 170px;
+    }
+
+}
